@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConectaFP · Plataforma de Prácticas FP, Empresas y Centros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cabecera corporativa -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" id="brand-home-btn" title="Ir al inicio · Ofertas">
+        <img src="ConectaFP-logo.svg" alt="ConectaFP" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <!-- Navegación dinámica según el rol activo -->
+      </nav>
+
+      <div class="header-user" id="header-user">
+        <!-- Círculo de usuario logeado + dropdown -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor SPA -->
+  <main class="main-content">
+    <div class="container" id="app-main">
+      <!-- Vista activa renderizada dinámicamente -->
+    </div>
+  </main>
+
+  <!-- Pie corporativo -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <span class="footer-logo-pill">
+          <img src="ConectaFP-logo.svg" alt="ConectaFP" />
+        </span>
+        <div style="font-size:0.84rem; color:#CBD5E1;">
+          Conectando talento de <strong style="color:#FFD43B;">Formación Profesional</strong>, empresas y centros educativos · Gestión ágil FFEOE
+        </div>
+      </div>
+      <div style="font-size:0.8rem; color:#94A3B8;">
+        Prototipo conceptual visual · Datos ficticios de demostración
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón circular flotante de prototipo (cambiar vista Alumno/Empresa/Profesor) -->
+  <div class="proto-fab-wrap" id="role-switcher" aria-label="Cambiar vista del prototipo"></div>
+
+  <!-- Raíz de modales y notificaciones -->
+  <div id="modal-root"></div>
+  <div class="toast-container" id="toast-root" aria-live="polite"></div>
+
+  <script src="svg-illustrations.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
