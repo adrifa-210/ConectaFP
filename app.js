@@ -30,18 +30,21 @@
       { id: "home", label: "Inicio · Ofertas", icon: "briefcase" },
       { id: "applications", label: "Mis Candidaturas", icon: "clipboard", count: () => state.applications.length },
       { id: "events", label: "Eventos Presenciales", icon: "calendar" },
-      { id: "student-profile", label: "Mi Perfil", icon: "user" }
+      { id: "student-profile", label: "Mi Perfil", icon: "user" },
+      { id: "about", label: "Sobre nosotros", icon: "info" }
     ],
     empresa: [
       { id: "home", label: "Inicio · Ofertas", icon: "briefcase" },
       { id: "create-offer", label: "Crear Oferta", icon: "plus" },
       { id: "company-applicants", label: "Candidaturas", icon: "users", count: () => PROTOTYPE_DATA.companyApplicants.length },
-      { id: "company-profile", label: "Perfil de Empresa", icon: "building" }
+      { id: "company-profile", label: "Perfil de Empresa", icon: "building" },
+      { id: "about", label: "Sobre nosotros", icon: "info" }
     ],
     profesor: [
       { id: "home", label: "Inicio · Ofertas", icon: "briefcase" },
       { id: "institute-students", label: "Alumnos y Prácticas", icon: "graduation", count: () => PROTOTYPE_DATA.instituteStudents.length },
-      { id: "institute-agreements", label: "Convenios FFEOE", icon: "fileCheck" }
+      { id: "institute-agreements", label: "Convenios FFEOE", icon: "fileCheck" },
+      { id: "about", label: "Sobre nosotros", icon: "info" }
     ]
   };
 
@@ -206,16 +209,19 @@
       alumno: [
         { tab: "student-profile", icon: "user", label: "Mi perfil y CV" },
         { tab: "applications", icon: "clipboard", label: "Mis candidaturas" },
-        { tab: "events", icon: "calendar", label: "Eventos presenciales" }
+        { tab: "events", icon: "calendar", label: "Eventos presenciales" },
+        { tab: "about", icon: "info", label: "Sobre ConectaFP · FAQ" }
       ],
       empresa: [
         { tab: "company-profile", icon: "building", label: "Perfil de empresa y ofertas" },
         { tab: "create-offer", icon: "plus", label: "Publicar nueva oferta" },
-        { tab: "company-applicants", icon: "users", label: "Candidaturas recibidas" }
+        { tab: "company-applicants", icon: "users", label: "Candidaturas recibidas" },
+        { tab: "about", icon: "info", label: "Sobre ConectaFP · FAQ" }
       ],
       profesor: [
         { tab: "institute-students", icon: "graduation", label: "Panel de alumnos y prácticas" },
-        { tab: "institute-agreements", icon: "fileCheck", label: "Convenios FFEOE" }
+        { tab: "institute-agreements", icon: "fileCheck", label: "Convenios FFEOE" },
+        { tab: "about", icon: "info", label: "Sobre ConectaFP · FAQ" }
       ]
     };
 
@@ -1447,9 +1453,163 @@
       case "institute-agreements":
         main.innerHTML = renderInstituteAgreements();
         break;
+      case "about":
+        main.innerHTML = renderAbout();
+        attachAboutEvents();
+        break;
     }
 
     bindSharedLinks(main);
+  }
+
+  // ---------- VIEW COMÚN: SOBRE NOSOTROS & FAQ ----------
+  function renderAbout() {
+    const ab = PROTOTYPE_DATA.about;
+    return `
+      <div class="about-stack">
+        <!-- Qué somos y qué hacemos + CTA 1 -->
+        <section class="hero-strip" style="margin-bottom:0;">
+          <div class="hero-strip-content">
+            <div class="hero-kicker">
+              ${ICONS.info}
+              <span>Sobre ConectaFP</span>
+            </div>
+            <h1 class="hero-title">${ab.whoWeAre.title}</h1>
+            <p class="hero-subtitle" style="margin-bottom:10px; font-weight:600; color:#FFFFFF;">${ab.whoWeAre.lead}</p>
+            <p class="hero-subtitle" style="margin-bottom:20px;">${ab.whoWeAre.body}</p>
+            <button type="button" class="btn btn-yellow" data-go-home>
+              <span>Explorar ofertas activas</span>
+              ${ICONS.arrowRight}
+            </button>
+          </div>
+          ${SVG_GRAPHICS.heroNetwork()}
+        </section>
+
+        <!-- De dónde surge la idea -->
+        <section class="about-origin-card">
+          <div class="about-origin-text">
+            <h2>${ab.origin.title}</h2>
+            ${ab.origin.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+          </div>
+          ${SVG_GRAPHICS.aboutOriginGraphic()}
+        </section>
+
+        <!-- Nuestras preocupaciones -->
+        <section>
+          <div class="section-head" style="margin-bottom:18px;">
+            <div class="section-title-wrap">
+              <div class="section-icon-box">${ICONS.shield}</div>
+              <div>
+                <h2 class="section-title">Nuestras preocupaciones y retos</h2>
+                <p class="section-sub">Los problemas reales de la Formación Profesional que queremos resolver.</p>
+              </div>
+            </div>
+          </div>
+          <div class="concerns-grid">
+            ${ab.concerns
+              .map(
+                (c) => `
+              <article class="concern-card">
+                <div class="concern-icon">${ICONS[c.icon]}</div>
+                <div>
+                  <h3 style="margin:0 0 6px; font-size:1.02rem; font-weight:700; color:#14365F;">${c.title}</h3>
+                  <p style="margin:0; font-size:0.88rem; color:#475569; line-height:1.55;">${c.desc}</p>
+                </div>
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <!-- Qué aportamos a cada perfil + CTA 2 -->
+        <section>
+          <div class="pillars-grid" style="margin-bottom:22px;">
+            ${ab.pillars
+              .map(
+                (p) => `
+              <article class="pillar-card">
+                <div style="display:flex; align-items:center; gap:9px; color:#1F5FA8; margin-bottom:8px;">
+                  ${ICONS[p.icon]}
+                  <h3 style="margin:0; font-size:1rem; font-weight:800; color:#14365F;">${p.role}</h3>
+                </div>
+                <p style="margin:0; font-size:0.88rem; color:#475569; line-height:1.55;">${p.desc}</p>
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+
+          <div class="about-cta-band">
+            <div>
+              <h3 style="margin:0 0 4px; font-size:1.12rem; font-weight:800; color:#14365F;">Descubre las oportunidades ya publicadas</h3>
+              <p style="margin:0; font-size:0.88rem; color:#475569;">Empresas verificadas de distintos sectores buscan alumnado de FP para este trimestre.</p>
+            </div>
+            <button type="button" class="btn btn-blue" data-go-home>
+              ${ICONS.briefcase}
+              <span>Ir al buscador de ofertas</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Preguntas Frecuentes (FAQ) -->
+        <section id="about-faq-section">
+          <div class="section-head" style="margin-bottom:18px;">
+            <div class="section-title-wrap">
+              <div class="section-icon-box">${ICONS.help}</div>
+              <div>
+                <h2 class="section-title">Preguntas Frecuentes (FAQ)</h2>
+                <p class="section-sub">Dudas habituales para estudiantes, empresas y centros educativos.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            ${ab.faqs
+              .map(
+                (item, idx) => `
+              <div class="faq-item ${idx === 0 ? "open" : ""}" data-faq-item="${idx}">
+                <button type="button" class="faq-question" aria-expanded="${idx === 0 ? "true" : "false"}">
+                  <span>${item.q}</span>
+                  <span class="faq-chevron">${ICONS.chevronDown}</span>
+                </button>
+                <div class="faq-answer">${item.a}</div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <!-- CTA 3 final -->
+        <section class="about-cta-band" style="background:linear-gradient(120deg, #14365F 0%, #1F5FA8 100%); border-color:#14365F; color:#FFFFFF;">
+          <div>
+            <h3 style="margin:0 0 4px; font-size:1.18rem; font-weight:800; color:#FFFFFF;">¿Listo para conectar talento y empresa?</h3>
+            <p style="margin:0; font-size:0.89rem; color:#DCEAF9;">Vuelve al inicio para explorar todas las ofertas de prácticas disponibles.</p>
+          </div>
+          <button type="button" class="btn btn-yellow" data-go-home>
+            <span>Volver al Inicio · Ver ofertas</span>
+            ${ICONS.arrowRight}
+          </button>
+        </section>
+      </div>
+    `;
+  }
+
+  function attachAboutEvents() {
+    document.querySelectorAll("[data-go-home]").forEach((btn) => {
+      btn.addEventListener("click", () => setTab("home"));
+    });
+
+    document.querySelectorAll(".faq-question").forEach((qBtn) => {
+      qBtn.addEventListener("click", () => {
+        const item = qBtn.closest(".faq-item");
+        if (!item) return;
+        const willOpen = !item.classList.contains("open");
+        item.classList.toggle("open", willOpen);
+        qBtn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
   }
 
   function attachCreateOfferEvents() {
@@ -1560,6 +1720,7 @@
   });
 
   el("brand-home-btn").addEventListener("click", () => setTab("home"));
+  el("footer-about-btn")?.addEventListener("click", () => setTab("about"));
 
   renderAll();
 })();
