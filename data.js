@@ -613,5 +613,86 @@ const PROTOTYPE_DATA = {
         { name: "Celda Clasificadora Automatizada", stack: "PLC + Sensores Ópticos", desc: "Programación de secuencia automática con panel HMI de diagnóstico." }
       ]
     }
+  },
+
+  about: {
+    whoWeAre: {
+      title: "¿Qué somos y qué hacemos?",
+      lead: "ConectaFP es la plataforma que une de forma rápida, cercana y segura a estudiantes de Formación Profesional, empresas y centros educativos.",
+      body: "Digitalizamos todo el ciclo de las prácticas formativas (FFEOE): desde el descubrimiento del talento joven por parte de las pymes y grandes empresas hasta la generación automática de los convenios y el seguimiento docente."
+    },
+    origin: {
+      title: "¿De dónde surge la idea de ConectaFP?",
+      paragraphs: [
+        "ConectaFP nace tras observar una desconexión diaria en las aulas y empresas: estudiantes de FP Básica, Grado Medio y Grado Superior con sólida preparación práctica encontraban enormes barreras para conseguir su primera oportunidad laboral por no tener experiencia previa.",
+        "Al mismo tiempo, muchas empresas —especialmente pymes y autónomos— desconocían el valor real que estos perfiles aportan y percibían acoger alumnado en prácticas como una carga administrativa y de tiempo. Por su parte, los tutores de los institutos invertían semanas en contactar empresas y tramitar documentos de la FFEOE.",
+        "Decidimos crear una herramienta única bajo un modelo freemium que conecte a las tres partes e implique también a asociaciones empresariales y cámaras de comercio locales como facilitadores del tejido productivo."
+      ]
+    },
+    concerns: [
+      {
+        icon: "sparkles",
+        title: "Visibilizar el potencial sin experiencia",
+        desc: "Nos preocupa que el talento joven quede oculto tras un CV en blanco. Destacamos proyectos académicos, competencias reales y afinidad técnica."
+      },
+      {
+        icon: "award",
+        title: "Demostrar valor desde la primera semana",
+        desc: "Ayudamos a medir el progreso del estudiante durante sus prácticas para que la empresa compruebe su aportación desde los primeros días."
+      },
+      {
+        icon: "fileCheck",
+        title: "Eliminar la carga burocrática FFEOE",
+        desc: "Automatizamos la generación de acuerdos, anexos y firmas digitales tripartitas para que empresas y docentes ahorren tiempo real."
+      },
+      {
+        icon: "users",
+        title: "Cercanía con el tejido local",
+        desc: "Colaboramos con cámaras de comercio, asociaciones empresariales y eventos presenciales para acercar el aula a las empresas del entorno."
+      }
+    ],
+    pillars: [
+      {
+        icon: "graduation",
+        role: "Para Estudiantes de FP",
+        desc: "Búsqueda centralizada de prácticas en empresas verificadas, acceso a eventos presenciales y seguimiento claro del estado de cada candidatura."
+      },
+      {
+        icon: "building",
+        role: "Para Empresas",
+        desc: "Publicación ágil de ofertas, acceso a talento joven con garantías y reducción drástica de tiempos y costes de selección y gestión."
+      },
+      {
+        icon: "shield",
+        role: "Para Centros Educativos",
+        desc: "Automatización de búsqueda de empresas colaboradoras, trámites documentales FFEOE y seguimiento en tiempo real de todo el alumnado."
+      }
+    ],
+    faqs: [
+      {
+        q: "¿Tiene algún coste utilizar ConectaFP para los alumnos o centros educativos?",
+        a: "ConectaFP funciona bajo un modelo freemium. El acceso para estudiantes es completamente gratuito, y tanto empresas como centros disponen de funcionalidades gratuitas esenciales para conectar y gestionar ofertas, con planes avanzados para automatización documental a gran escala."
+      },
+      {
+        q: "¿Cómo garantiza la plataforma que las empresas y ofertas son reales?",
+        a: "Todas las empresas colaboradoras pasan por un proceso de verificación vinculado a los centros educativos de FP y a las asociaciones empresariales o cámaras de comercio locales adheridas."
+      },
+      {
+        q: "¿Cómo funciona la automatización de la documentación FFEOE?",
+        a: "Cuando una empresa selecciona a un alumno, ConectaFP rellena automáticamente los datos del estudiante, la empresa, el centro, las horas y los tutores, generando el acuerdo FFEOE listo para firma digital por las tres partes."
+      },
+      {
+        q: "Somos una pyme sin departamento de RR.HH., ¿nos costará mucho tiempo gestionar un alumno?",
+        a: "No. Ese es precisamente uno de nuestros objetivos principales: publicar una oferta lleva menos de 2 minutos, filtramos perfiles compatibles con tu sector y el seguimiento con el tutor del instituto queda centralizado en un mismo panel."
+      },
+      {
+        q: "¿Qué modalidades de prácticas se pueden ofrecer o solicitar?",
+        a: "La plataforma admite prácticas en modalidad Presencial, Híbrido y Full Teletrabajo, siempre adaptadas a la familia profesional y al convenio validado por el centro educativo."
+      },
+      {
+        q: "¿Para qué sirven los eventos presenciales dentro de ConectaFP?",
+        a: "Permiten que los estudiantes conozcan a las empresas cara a cara antes de empezar las prácticas mediante jornadas Open Day, talleres técnicos y sesiones de speed networking."
+      }
+    ]
   }
 };

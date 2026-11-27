@@ -22,7 +22,10 @@ const RAW_ICONS = {
   sparkles: `<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>`,
   eye: `<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
   clipboard: `<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>`,
-  close: `<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`
+  close: `<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+  info: `<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.5M12 8.2h.01"/></svg>`,
+  help: `<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.5a2.6 2.6 0 0 1 5.1.8c0 1.8-2.5 2.2-2.5 3.7"/><path d="M12 17.2h.01"/></svg>`,
+  arrowRight: `<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`
 };
 const ICONS = RAW_ICONS;
 
@@ -134,6 +137,33 @@ const SVG_GRAPHICS = {
       <rect x="84" y="61" width="24" height="18" rx="5" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3"/>
       <circle cx="136" cy="54" r="28" fill="#14365F" stroke="#FFD43B" stroke-width="3"/>
       <path d="m125 54 7 7 15-16" stroke="#FFD43B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  `,
+
+  aboutOriginGraphic: () => `
+    <svg width="260" height="150" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0; max-width:100%;">
+      <rect x="6" y="10" width="248" height="130" rx="16" fill="#F2F7FD" stroke="#C8DDF3" stroke-width="1.5"/>
+      <!-- Bridge Arc -->
+      <path d="M46 96 Q130 28 214 96" stroke="#1F5FA8" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+      <!-- Left Pillar: Centro FP -->
+      <rect x="22" y="84" width="66" height="38" rx="9" fill="#FFFFFF" stroke="#C8DDF3" stroke-width="1.5"/>
+      <circle cx="38" cy="103" r="8" fill="#EAF2FB"/>
+      <path d="M38 98l5 2.5-5 2.5-5-2.5 5-2.5Z" fill="#1F5FA8"/>
+      <text x="51" y="101" fill="#14365F" font-size="8" font-weight="800">Centros</text>
+      <text x="51" y="111" fill="#64748B" font-size="7" font-weight="600">Talento FP</text>
+      <!-- Right Pillar: Empresas -->
+      <rect x="172" y="84" width="66" height="38" rx="9" fill="#FFFFFF" stroke="#C8DDF3" stroke-width="1.5"/>
+      <circle cx="188" cy="103" r="8" fill="#FFF8D8"/>
+      <rect x="184" y="99" width="8" height="8" rx="1.8" stroke="#14365F" stroke-width="1.5"/>
+      <text x="201" y="101" fill="#14365F" font-size="8" font-weight="800">Empresas</text>
+      <text x="201" y="111" fill="#64748B" font-size="7" font-weight="600">Pyme &amp; Tech</text>
+      <!-- Top Center Hub: ConectaFP -->
+      <rect x="88" y="28" width="84" height="34" rx="17" fill="#14365F"/>
+      <circle cx="105" cy="45" r="7" fill="#FFD43B"/>
+      <path d="m102 45 2 2 4-4" stroke="#14365F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="117" y="48" fill="#FFFFFF" font-size="8.5" font-weight="800">ConectaFP</text>
+      <!-- Bottom Tag -->
+      <text x="130" y="132" text-anchor="middle" fill="#1F5FA8" font-size="7.5" font-weight="700">Conexión ágil · FFEOE automatizada</text>
     </svg>
   `
 };
