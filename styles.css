@@ -1837,6 +1837,184 @@ button, input, select, textarea {
 }
 
 /* ===========================
+   ABOUT & FAQ SECTION
+   =========================== */
+.about-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.about-origin-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  box-shadow: var(--shadow-xs);
+}
+
+.about-origin-text h2 {
+  margin: 0 0 12px;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+}
+
+.about-origin-text p {
+  margin: 0 0 11px;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.62;
+}
+
+.about-origin-text p:last-child {
+  margin-bottom: 0;
+}
+
+.concerns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.concern-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.concern-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-soft);
+  color: var(--blue-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.concern-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--blue-primary);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-xs);
+}
+
+.pillar-card:nth-child(2) {
+  border-top-color: var(--yellow-primary);
+}
+
+.about-cta-band {
+  background: linear-gradient(120deg, var(--blue-tint) 0%, #FFFFFF 100%);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.16s ease;
+}
+
+.faq-item.open {
+  border-color: var(--blue-border);
+}
+
+.faq-question {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--blue-dark);
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  background: var(--blue-tint);
+}
+
+.faq-chevron {
+  transition: transform 0.2s ease;
+  color: var(--blue-primary);
+  display: inline-flex;
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 22px 18px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+.footer-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--yellow-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+/* ===========================
    FOOTER
    =========================== */
 .site-footer {
@@ -1872,15 +2050,18 @@ button, input, select, textarea {
    =========================== */
 @media (max-width: 1040px) {
   .offers-grid,
-  .events-grid {
+  .events-grid,
+  .pillars-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .profile-layout,
-  .create-offer-grid {
+  .create-offer-grid,
+  .about-origin-card {
     grid-template-columns: 1fr;
+    flex-direction: column;
   }
   .hero-svg-graphic {
     display: none;
@@ -1902,7 +2083,9 @@ button, input, select, textarea {
   .offers-grid,
   .events-grid,
   .kpi-grid,
-  .form-grid {
+  .form-grid,
+  .concerns-grid,
+  .pillars-grid {
     grid-template-columns: 1fr;
   }
   .app-card {
